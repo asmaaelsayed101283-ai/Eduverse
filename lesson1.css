@@ -1,0 +1,146 @@
+/* =================================================================
+   EDUVERSE — LESSON 1 STYLESHEET
+   Builds on css/style.css (tokens) and css/lesson-engine.css (shell,
+   mission card, mission-complete overlay) — both reused unmodified.
+   This file only adds:
+   1. Illustration placeholder blocks
+   2. Engagement-type badges (Drag & Drop, Matching, Flip Cards, etc.)
+   3. Small per-type decorative touches (still placeholders — no logic)
+   ================================================================= */
+
+/* -----------------------------------------------------------------
+   1. ILLUSTRATION PLACEHOLDER
+   A distinct block type from the interactive/activity/challenge
+   blocks already styled in lesson-engine.css — represents where a
+   real diagram/photo from the source lesson will be inserted later.
+   ----------------------------------------------------------------- */
+.illustration-placeholder {
+  border: 2px dashed var(--border-soft);
+  border-radius: var(--r-md);
+  background: linear-gradient(135deg, rgba(58,123,255,0.05), rgba(139,92,246,0.05));
+  padding: 28px 20px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+.illustration-placeholder__icon {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 10px;
+  opacity: 0.8;
+}
+.illustration-placeholder__caption {
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+/* -----------------------------------------------------------------
+   2. ENGAGEMENT-TYPE BADGE
+   Shown at the top of an activity/challenge block to indicate which
+   future interactive mechanic will occupy that placeholder. Purely
+   a label — no drag/drop, matching, etc. logic is implemented here.
+   ----------------------------------------------------------------- */
+.engagement-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  background: var(--e-bg, rgba(58,123,255,0.1));
+  color: var(--e-fg, var(--blue));
+}
+
+/* Per-engagement-type accent colors — cosmetic only, cycling through
+   the platform's existing palette so each mechanic reads distinctly. */
+.engagement-badge--drag-drop     { --e-bg: rgba(58,123,255,0.1);  --e-fg: var(--blue); }
+.engagement-badge--matching      { --e-bg: rgba(139,92,246,0.1);  --e-fg: var(--purple); }
+.engagement-badge--click-discover{ --e-bg: rgba(34,211,238,0.12); --e-fg: #0E93A8; }
+.engagement-badge--flip-cards    { --e-bg: rgba(255,159,69,0.12); --e-fg: #C97A2E; }
+.engagement-badge--hotspots      { --e-bg: rgba(139,92,246,0.1);  --e-fg: var(--purple); }
+.engagement-badge--mini-challenge{ --e-bg: rgba(255,159,69,0.12); --e-fg: #C97A2E; }
+.engagement-badge--timeline      { --e-bg: rgba(58,123,255,0.1);  --e-fg: var(--blue); }
+.engagement-badge--puzzle        { --e-bg: rgba(34,211,238,0.12); --e-fg: #0E93A8; }
+
+/* -----------------------------------------------------------------
+   3. LIGHT DECORATIVE TOUCHES PER ENGAGEMENT TYPE
+   Small, static visual hints only (no interactivity/logic yet).
+   ----------------------------------------------------------------- */
+
+/* Flip Cards: a faint "front/back" card stack hint */
+.placeholder-box--flip-cards {
+  position: relative;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--bg-soft),
+    var(--bg-soft) 10px,
+    rgba(255,159,69,0.06) 10px,
+    rgba(255,159,69,0.06) 20px
+  );
+}
+
+/* Drag & Drop: dashed "drop target" corners */
+.placeholder-box--drag-drop {
+  border-style: dashed;
+  border-color: rgba(58,123,255,0.35);
+}
+
+/* Hotspots: a few faint pulsing dots scattered in the box */
+.placeholder-box--hotspots { position: relative; overflow: hidden; }
+.hotspot-dot {
+  position: absolute;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--purple);
+  opacity: 0.5;
+  animation: hotspotPulse 2.4s ease-in-out infinite;
+}
+@keyframes hotspotPulse {
+  0%, 100% { transform: scale(1); opacity: 0.35; }
+  50% { transform: scale(1.4); opacity: 0.8; }
+}
+
+/* Interactive Timeline: a simple horizontal guide line */
+.placeholder-box--timeline {
+  background-image: linear-gradient(90deg, transparent 6%, var(--border-soft) 6% 94%, transparent 94%);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+}
+
+/* Puzzle: a faint grid hinting at interlocking pieces */
+.placeholder-box--puzzle {
+  background-image:
+    linear-gradient(90deg, var(--border-soft) 1px, transparent 1px),
+    linear-gradient(0deg, var(--border-soft) 1px, transparent 1px);
+  background-size: 34px 34px;
+  background-position: center;
+}
+
+/* Matching: two faint columns hinting at pairs to connect */
+.placeholder-box--matching {
+  background-image: linear-gradient(90deg, transparent 49%, var(--border-soft) 49% 51%, transparent 51%);
+}
+
+/* Mini Challenge: a small trophy-tinted left border for emphasis */
+.placeholder-box--mini-challenge {
+  border-inline-start: 4px solid rgba(255,159,69,0.5);
+  text-align: start;
+}
+
+/* Click to Discover: faint dotted underline hint on the placeholder text */
+.placeholder-box--click-discover { border-style: dotted; }
+
+/* Real lesson text inside a placeholder box reads left-aligned and
+   slightly larger than the generic "coming soon" placeholder copy,
+   since it is actual source content rather than a filler sentence. */
+.placeholder-box--content {
+  text-align: start;
+  color: var(--ink);
+  font-size: 0.94rem;
+  line-height: 1.8;
+}
+.placeholder-box--content strong { color: var(--blue); }
